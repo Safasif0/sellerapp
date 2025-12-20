@@ -1,51 +1,53 @@
+
+
 .order-details-page {
-  max-width: 900px;
+  max-width: 600px;
   margin: auto;
+  padding: 20px;
 }
 
 .back-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
   margin-bottom: 10px;
-}
-
-.order-box {
-  background: #fff;
-  padding: 15px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.05);
 }
 
 .order-item {
   display: flex;
-  gap: 15px;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
 }
 
-.order-item img {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
+.review-box {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #ddd;
   border-radius: 8px;
+  background: #fafafa;
 }
 
-.status {
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 13px;
-}
-
-.status.pending { background: #ffeaa7; }
-.status.confirmed { background: #74b9ff; color: #fff; }
-.status.shipped { background: #fdcb6e; }
-.status.delivered { background: #55efc4; }
-
-.update-btn {
-  margin-top: 10px;
-  padding: 10px;
+.review-box select,
+.review-box textarea {
   width: 100%;
-  background: #2ecc71;
+  margin: 8px 0;
+  padding: 8px;
+}
+
+.review-box button {
+  background: #28a745;
+  color: white;
   border: none;
-  color: #fff;
-  border-radius: 8px;
+  padding: 10px;
   cursor: pointer;
+  border-radius: 5px;
+}
+
+.order-review {
+  margin-top: 20px;
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 6px;
 }
