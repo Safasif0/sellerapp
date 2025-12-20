@@ -1,28 +1,33 @@
 import { useEffect, useState } from "react";
-import { getFlags } from "../Services/flag.api";
-import { Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { getSellerFlags, updateFlagStatus } from "../Services/flag.api";
 
-export default function FlagsList() {
-  const [flags, setFlags] = useState([]);
+export default function FlagDetails() {
+  const { id } = useParams();
+  const [flag, setFlag] = useState(null);
 
   useEffect(() => {
-    getFlags()
-      .then((res) => setFlags(res.data))
-      .catch(console.error);
-  }, []);
+    getSellerFlags().then(res => {
+      const found = res.data.find(f => f._id === id);
+      setFlag(found);
+    });
+  }, [id]);
+
+  if (!flag) return <p>Loading...</p>;
 
   return (
-    <div>
-      <h2>Flags</h2>
+    <div className="flag-details">
+      <h2>{flag.title}</h2>
+      <p>{flag.description}</p>
+      <p><b>Status:</b> {flag.status}</p>
 
-      {flags.map((flag) => (
-        <Link key={flag._id} to={`/flags/${flag._id}`}>
-          <div>
-            <p>Reason: {flag.reason}</p>
-            <p>Status: {flag.status}</p>
-          </div>
-        </Link>
-      ))}
+      <button onClick={() => updateFlagStatus(flag._id, "reviewed")}>
+        Mark Reviewed
+      </button>
+
+      <button onClick={() => updateFlagStatus(flag._id, "closed")}>
+        Close
+      </button>
     </div>
   );
 }

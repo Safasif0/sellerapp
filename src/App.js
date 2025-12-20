@@ -7,13 +7,10 @@ import Dashboard from "./components/Dashboard";
 import ItemList from "./components/ItemList";
 import OrderList from "./components/OrderList";
 import AddItem from "./components/AddItem";
-   import EditProduct from "./components/EditProduct";
-   import OrderDetails from "./components/OrderDetails";
-
+import EditProduct from "./components/EditProduct";
+import OrderDetails from "./components/OrderDetails";
 import FlagsList from "./components/FlagsList";
 import FlagDetails from "./components/FlagDetails";
-
-
 
 const isAuthenticated = () => {
   return !!localStorage.getItem("token");
@@ -25,14 +22,17 @@ function App() {
       <Header />
 
       <Routes>
+        {/* Auth */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
+        {/* Dashboard */}
         <Route
           path="/dashboard"
           element={isAuthenticated() ? <Dashboard /> : <Navigate to="/login" />}
         />
 
+        {/* Products */}
         <Route
           path="/my-items"
           element={isAuthenticated() ? <ItemList /> : <Navigate to="/login" />}
@@ -44,26 +44,33 @@ function App() {
         />
 
         <Route
+          path="/edit-product/:id"
+          element={isAuthenticated() ? <EditProduct /> : <Navigate to="/login" />}
+        />
+
+        {/* Orders */}
+        <Route
           path="/orders"
           element={isAuthenticated() ? <OrderList /> : <Navigate to="/login" />}
         />
 
-        
+        <Route
+          path="/orders/:id"
+          element={isAuthenticated() ? <OrderDetails /> : <Navigate to="/login" />}
+        />
+
+        {/* Flags */}
+        <Route
+          path="/flags"
+          element={isAuthenticated() ? <FlagsList /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/flags/:id"
+          element={isAuthenticated() ? <FlagDetails /> : <Navigate to="/login" />}
+        />
+
+        {/* Default */}
         <Route path="/" element={<Navigate to="/login" />} />
-     
-
-<Route
-  path="/edit-product/:id"
-  element={isAuthenticated() ? <EditProduct /> : <Navigate to="/login" />}
-/>
-<Route
-  path="/orders/:id"
-  element={isAuthenticated() ? <OrderDetails /> : <Navigate to="/login" />}
-/>
-
-<Route path="/flags" element={<FlagsList />} />
-<Route path="/flags/:id" element={<FlagDetails />} />
-
       </Routes>
     </Router>
   );

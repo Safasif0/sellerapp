@@ -1,27 +1,78 @@
 import { useEffect, useState } from "react";
-import { getFlags } from "../Services/flag.api";
-import { Link } from "react-router-dom";
+import {
+  getSellerFlags,
+  updateFlagStatus,
+  deleteProduct,
+} from "../Services/flag.api";
+import "./FlagsList.css";
 
 export default function FlagsList() {
   const [flags, setFlags] = useState([]);
 
+  const loadFlags = async () => {
+    const res = await getSellerFlags();
+    setFlags(res.data);
+  };
+
   useEffect(() => {
-    getFlags()
-      .then((res) => setFlags(res.data))
-      .catch(console.error);
+    loadFlags();
   }, []);
 
+  const changeStatus = async (id, status) => {
+    await updateFlagStatus(id, status);
+    loadFlags();
+  };
+
+  const handleDeleteProduct = async (productId) => {
+    if (!window.confirm("Delete this product?")) return;
+    await deleteProduct(productId);
+    loadFlags();
+  };
+
   return (
-    <div>
-      <h2>Flags</h2>
+    <div className="flags-page">
+      <h2>🚩 Flags</h2>
 
       {flags.map((flag) => (
-        <Link key={flag._id} to={`/flags/${flag._id}`}>
-          <div>
-            <p>Reason: {flag.reason}</p>
-            <p>Status: {flag.status}</p>
+        <div className="flag-card" key={flag._id}>
+          <div className="flag-header">
+            <h3>{flag.title}</h3>
+            <span className={`status ${flag.status}`}>
+              {flag.status}
+            </span>
           </div>
-        </Link>
+
+          <p>{flag.description}</p>
+
+          {flag.product && (
+            <p><b>Product:</b> {flag.product.title}</p>
+          )}
+
+          <div className="actions">
+            <button
+              className="review"
+              onClick={() => changeStatus(flag._id, "reviewed")}
+            >
+              Accept
+            </button>
+
+            <button
+              className="reject"
+              onClick={() => changeStatus(flag._id, "rejected")}
+            >
+              Reject
+            </button>
+
+            {flag.product && (
+              <button
+                className="danger"
+                onClick={() => handleDeleteProduct(flag.product._id)}
+              >
+                Delete Product
+              </button>
+            )}
+          </div>
+        </div>
       ))}
     </div>
   );

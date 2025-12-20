@@ -1,0 +1,75 @@
+.order-details-page {
+  max-width: 900px;
+  margin: auto;
+}
+
+.back-btn {
+  margin-bottom: 10px;
+}
+
+.order-box {
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.order-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.order-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.status.pending { background: #ffeaa7; }
+.status.confirmed { background: #74b9ff; color: #fff; }
+.status.shipped { background: #fdcb6e; }
+.status.delivered { background: #55efc4; }
+
+.update-btn {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: #2ecc71;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.status-badge.pending { background: #ffeaa7; }
+.status-badge.confirmed { background: #74b9ff; color: #fff; }
+.status-badge.shipped { background: #fdcb6e; }
+.status-badge.delivered { background: #55efc4; }
+
+.order-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.order-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}

@@ -1,0 +1,82 @@
+.flags-page {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-title {
+  margin-bottom: 14px;
+}
+
+.empty {
+  background: #fff;
+  border: 1px dashed #cfd8dc;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.flag-card {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.flag-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.flag-header h3 {
+  margin: 0;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid #e6e6e6;
+  text-transform: capitalize;
+}
+
+.status.pending { background: #fff7e6; border-color: #ffe0a3; }
+.status.reviewed { background: #e8f5ff; border-color: #bfe4ff; }
+.status.rejected { background: #ffecec; border-color: #ffbcbc; }
+.status.closed { background: #f3f3f3; border-color: #e0e0e0; }
+
+.desc {
+  color: #444;
+  margin: 10px 0;
+}
+
+.product-box {
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions button {
+  border: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.accept { background: #0ea5e9; color: #fff; }
+.reject { background: #ff4d4f; color: #fff; }
+.close { background: #111827; color: #fff; }
+.danger { background: #b91c1c; color: #fff; }
