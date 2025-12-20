@@ -8,8 +8,7 @@ export default function OrderDetails() {
   const navigate = useNavigate();
 
   const [order, setOrder] = useState(null);
-  const [rating, setRating] = useState("");
-  const [comment, setComment] = useState("");
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     axios
@@ -18,16 +17,19 @@ export default function OrderDetails() {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       })
-      .then((res) => setOrder(res.data))
+      .then((res) => {
+        setOrder(res.data);
+        setStatus(res.data.status);
+      })
       .catch(console.error);
   }, [id]);
 
   if (!order) return <p>Loading...</p>;
 
-  const submitReview = async () => {
+  const updateStatus = async () => {
     await axios.put(
-      `http://localhost:4000/orders/${order._id}/review`,
-      { rating, comment },
+      `http://localhost:4000/orders/${order._id}/status`,
+      { status },
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -35,29 +37,45 @@ export default function OrderDetails() {
       }
     );
 
-    alert("Review submitted ✅");
-    window.location.reload();
+    alert("Status updated ✅");
   };
 
   return (
     <div className="order-details-page">
       <button onClick={() => navigate(-1)}>← Back</button>
 
-      <h2>Order Details</h2>
+      <h2>Order Details (Seller)</h2>
 
-      <p>
-        Status: <strong>{order.status}</strong>
-      </p>
-      <p>Total: {order.totalPrice} EGP</p>
+      {/* 🧍 Buyer Info */}
+      <div className="buyer-box">
+        <h3>Buyer Info</h3>
+        <p><strong>Name:</strong> {order.buyer?.name}</p>
+        <p><strong>Phone:</strong> {order.buyer?.phone}</p>
+        <p><strong>Address:</strong> {order.buyer?.address}</p>
+        <p><strong>City:</strong> {order.buyer?.city}</p>
+        <p><strong>Email:</strong> {order.buyerUser?.email}</p>
+      </div>
 
+      {/* 📦 Items */}
       <h3>Items</h3>
       {order.items.map((item, i) => (
-        <div key={i}>
-          {item.title} × {item.qty}
+        <div key={i} className="order-item">
+          {item.title} × {item.qty} — {item.price} EGP
         </div>
       ))}
 
-    
+      {/* 🔄 Update Status */}
+      <div className="status-box">
+        <h3>Order Status</h3>
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+        </select>
+
+        <button onClick={updateStatus}>Update Status</button>
+      </div>
     </div>
   );
 }
