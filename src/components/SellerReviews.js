@@ -3,42 +3,42 @@ import { getSellerReviews } from "../Services/item.api";
 import "./SellerReviews.css";
 
 export default function SellerReviews() {
-  const [products, setProducts] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getSellerReviews()
-      .then((res) => setProducts(res.data))
+      .then((res) => setReviews(res.data || []))
+      .catch(() => setReviews([]))
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="page-loading">Loading...</div>;
+  if (loading) {
+    return <div className="page-loading">Loading...</div>;
+  }
 
   return (
     <div className="seller-reviews-page">
-      <h2>⭐ Product Reviews</h2>
+      <h2>⭐ Seller Reviews</h2>
 
-      {products.length === 0 ? (
-        <p>No reviews yet</p>
+      {reviews.length === 0 ? (
+        <p className="no-reviews">No reviews yet</p>
       ) : (
-        products.map((p) => (
-          <div className="product-review-card" key={p.productId}>
-            <h3>{p.title}</h3>
-            <p>
-              ⭐ {p.averageRating.toFixed(1)} / 5 ({p.numReviews} reviews)
-            </p>
+        reviews.map((r, i) => (
+          <div className="review-card" key={i}>
+            <h3 className="product-title">
+              {r.product?.title || "Product"}
+            </h3>
 
-            {p.reviews.length === 0 ? (
-              <p>No reviews</p>
-            ) : (
-              p.reviews.map((r, i) => (
-                <div className="review-item" key={i}>
-                  <strong>{r.buyerName}</strong>
-                  <span> — ⭐ {r.rating}</span>
-                  <p>{r.comment}</p>
-                </div>
-              ))
-            )}
+            <div className="rating">
+              ⭐ {r.rating} / 5
+            </div>
+
+            <div className="buyer">
+              By: <strong>{r.buyer?.name || "Anonymous"}</strong>
+            </div>
+
+            <p className="comment">{r.comment}</p>
           </div>
         ))
       )}

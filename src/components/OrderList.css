@@ -1,53 +1,139 @@
-
-
-.order-details-page {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
+/* ================= Page ================= */
+.orders-page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f7fa;
 }
 
-.back-btn {
-  background: none;
-  border: none;
-  color: #007bff;
-  cursor: pointer;
-  margin-bottom: 10px;
+/* ================= Title ================= */
+.orders-page h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #222;
 }
 
-.order-item {
+/* ================= Loading ================= */
+.page-loading {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* ================= Grid ================= */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* ================= Card ================= */
+.order-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
   display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.review-box {
-  margin-top: 20px;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background: #fafafa;
+.order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
 }
 
-.review-box select,
-.review-box textarea {
+/* ================= Product Image ================= */
+.order-card img {
   width: 100%;
-  margin: 8px 0;
-  padding: 8px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: #f0f0f0;
 }
 
-.review-box button {
-  background: #28a745;
-  color: white;
+/* ================= Title ================= */
+.order-card h4 {
+  font-size: 16px;
+  margin: 6px 0;
+  color: #222;
+}
+
+/* ================= Text ================= */
+.order-card p {
+  font-size: 14px;
+  margin: 4px 0;
+  color: #555;
+}
+
+/* ================= Status Badge ================= */
+.status {
+  margin: 10px 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Status Colors */
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.confirmed {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.status.shipped {
+  background: #ffe8a1;
+  color: #7a5d00;
+}
+
+.status.delivered {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* ================= Details Button ================= */
+.details-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
   border: none;
-  padding: 10px;
+  background: linear-gradient(135deg, #4feb1f, #40a617);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 5px;
+  transition: opacity 0.2s ease;
 }
 
-.order-review {
-  margin-top: 20px;
-  background: #f1f1f1;
-  padding: 10px;
-  border-radius: 6px;
+.details-btn:hover {
+  opacity: 0.9;
+}
+
+/* ================= Empty ================= */
+.orders-page p {
+  font-size: 16px;
+  color: #666;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .orders-page h2 {
+    font-size: 22px;
+  }
+
+  .order-card img {
+    height: 140px;
+  }
 }

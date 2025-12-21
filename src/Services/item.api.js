@@ -1,5 +1,7 @@
 import API from "./auth.api";
 
+// ================= PRODUCTS =================
+
 // add product
 export const addItem = (formData) =>
   API.post("/products", formData, {
@@ -28,7 +30,8 @@ export const deleteProductBySeller = (id) =>
 // alias
 export const deleteItem = deleteProductBySeller;
 
+// ================= REVIEWS =================
+
 // ⭐ GET SELLER REVIEWS (FINAL – CORRECT)
 export const getSellerReviews = () =>
-  API.get("/products/seller/my-reviews");
-
+  API.get("/orders/seller/reviews");

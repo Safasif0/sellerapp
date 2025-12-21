@@ -1,75 +1,138 @@
+/* ================= Page ================= */
 .order-details-page {
-  max-width: 900px;
-  margin: auto;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f7fa;
 }
 
-.back-btn {
-  margin-bottom: 10px;
-}
-
-.order-box {
-  background: #fff;
-  padding: 15px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.05);
-}
-
-.order-item {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 10px;
-}
-
-.order-item img {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
+/* ================= Back Button ================= */
+.order-details-page > button {
+  margin-bottom: 20px;
+  padding: 8px 16px;
   border-radius: 8px;
-}
-
-.status {
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 13px;
-}
-
-.status.pending { background: #ffeaa7; }
-.status.confirmed { background: #74b9ff; color: #fff; }
-.status.shipped { background: #fdcb6e; }
-.status.delivered { background: #55efc4; }
-
-.update-btn {
-  margin-top: 10px;
-  padding: 10px;
-  width: 100%;
-  background: #2ecc71;
   border: none;
+  background: #1f6feb;
   color: #fff;
-  border-radius: 8px;
+  font-size: 14px;
   cursor: pointer;
 }
-.status-badge {
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-weight: bold;
-  text-transform: capitalize;
+
+.order-details-page > button:hover {
+  background: #174ea6;
 }
 
-.status-badge.pending { background: #ffeaa7; }
-.status-badge.confirmed { background: #74b9ff; color: #fff; }
-.status-badge.shipped { background: #fdcb6e; }
-.status-badge.delivered { background: #55efc4; }
+/* ================= Title ================= */
+.order-details-page h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #222;
+}
 
+/* ================= Buyer Info Card ================= */
+.buyer-box {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.buyer-box h3 {
+  margin-bottom: 14px;
+  font-size: 20px;
+  color: #1f6feb;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.buyer-box p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+/* ================= Items Title ================= */
+.order-details-page > h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+  color: #222;
+}
+
+/* ================= Item Card ================= */
 .order-item {
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #333;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
   display: flex;
-  gap: 15px;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.order-item img {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 8px;
+/* ================= Status Box ================= */
+.status-box {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-top: 35px;
+}
+
+.status-box h3 {
+  margin-bottom: 14px;
+  font-size: 20px;
+  color: #1f6feb;
+}
+
+/* ================= Select ================= */
+.status-box select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  margin-bottom: 16px;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+/* ================= Update Button ================= */
+.status-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #1f6feb, #174ea6);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-box button:hover {
+  opacity: 0.9;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .order-details-page h2 {
+    font-size: 22px;
+  }
+
+  .buyer-box h3,
+  .status-box h3 {
+    font-size: 18px;
+  }
+
+  .order-item {
+    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 }
