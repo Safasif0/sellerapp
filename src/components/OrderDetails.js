@@ -12,7 +12,7 @@ export default function OrderDetails() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:4000/orders/${id}`, {
+      .get(`https://backend-production-8943.up.railway.app/orders/${id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -28,7 +28,7 @@ export default function OrderDetails() {
 
   const updateStatus = async () => {
     await axios.put(
-      `http://localhost:4000/orders/${order._id}/status`,
+      `https://backend-production-8943.up.railway.app/orders/${order._id}/status`,
       { status },
       {
         headers: {

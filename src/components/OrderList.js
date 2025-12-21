@@ -3,7 +3,7 @@ import { getSellerOrders } from "../Services/Order.api";
 import { useNavigate } from "react-router-dom";
 import "./OrderList.css";
 
-const BASE_URL = "http://localhost:4000";
+const BASE_URL = "https://backend-production-8943.up.railway.app";
 
 export default function OrderList() {
   const [orders, setOrders] = useState([]);

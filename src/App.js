@@ -10,6 +10,7 @@ import EditProduct from "./components/EditProduct";
 import OrderDetails from "./components/OrderDetails";
 import FlagsList from "./components/FlagsList";
 import FlagDetails from "./components/FlagDetails";
+import SellerReviews from "./components/SellerReviews"; // ✅ FIX 1: import
 
 const isAuthenticated = () => {
   return !!localStorage.getItem("token");
@@ -18,8 +19,6 @@ const isAuthenticated = () => {
 function App() {
   return (
     <Router>
-  
-
       <Routes>
         {/* Auth */}
         <Route path="/login" element={<Login />} />
@@ -58,11 +57,18 @@ function App() {
           element={isAuthenticated() ? <OrderDetails /> : <Navigate to="/login" />}
         />
 
+        {/* Seller Reviews ✅ FIX 2: protected */}
+        <Route
+          path="/seller/reviews"
+          element={isAuthenticated() ? <SellerReviews /> : <Navigate to="/login" />}
+        />
+
         {/* Flags */}
         <Route
           path="/flags"
           element={isAuthenticated() ? <FlagsList /> : <Navigate to="/login" />}
         />
+
         <Route
           path="/flags/:id"
           element={isAuthenticated() ? <FlagDetails /> : <Navigate to="/login" />}

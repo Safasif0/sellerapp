@@ -21,9 +21,14 @@ export const updateItemWithImage = (id, formData) =>
     headers: { "Content-Type": "multipart/form-data" },
   });
 
-// ✅ seller delete product (endpoint اللي عندك)
+// seller delete product
 export const deleteProductBySeller = (id) =>
   API.delete(`/products/seller/${id}`);
 
-// ✅ alias عشان ItemList.js بيستورد deleteItem
+// alias
 export const deleteItem = deleteProductBySeller;
+
+// ⭐ GET SELLER REVIEWS (FINAL – CORRECT)
+export const getSellerReviews = () =>
+  API.get("/products/seller/my-reviews");
+
